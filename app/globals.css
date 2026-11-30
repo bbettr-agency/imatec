@@ -52,6 +52,12 @@
     color: theme("colors.brand.ink");
   }
 
+  /* Hero "Explore Our Products" jumps here — clear the sticky header and keep the
+     section mark above the heading in view. Scroll offset only; no visual change. */
+  #coverage-heading {
+    scroll-margin-top: 9.5rem;
+  }
+
   /* Consistent, quiet image rendering */
   img {
     max-width: 100%;
@@ -131,6 +137,23 @@
     width: auto;
     height: calc(var(--rail-h) * var(--s, 1));
     object-fit: contain;
+  }
+}
+
+/* Hero artwork — feather only the empty paper/floor at its edges into the page so no
+   rectangular boundary shows. The products themselves are never masked or filtered.
+   Below lg the art is stacked under the copy: fade the extended bands in from the top.
+   From lg it is pinned right: feather the white left edge and the last of the floor. */
+.hero-art {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%);
+  mask-image: linear-gradient(to bottom, transparent, #000 15%);
+}
+@media (min-width: 1024px) {
+  .hero-art {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%), linear-gradient(to top, transparent, #000 3%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 7%), linear-gradient(to top, transparent, #000 3%);
+    mask-composite: intersect;
   }
 }
 

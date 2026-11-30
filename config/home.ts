@@ -13,20 +13,37 @@ import { site } from "./site";
 
 export const home = {
   hero: {
-    eyebrow: "Specialist fuser / hot roller coating",
+    // Client-approved hero (broader positioning: the whole business, recoating still named).
+    eyebrow: "Office Automation Solutions",
     h1: {
-      lead: "Recoat your fuser roller",
-      accent: "before you replace it.",
+      lead: "Complete print solutions.",
+      accent: "Specialist roller coating.",
     },
-    sub: `For ${site.yearsExperience} years, IMATEC has kept South Africa's copiers and printers running by recoating worn fuser and hot rollers instead of replacing them, and supplying workshop-tested parts, consumables and service equipment to dealers and technicians nationwide.`,
+    // "over 30 years" is client-stated (see site.yearsExperience — confirm founding year).
+    sub: "For over 30 years, IMATEC has supplied South Africa's office automation industry with printer and copier parts, consumables, specialist roller coating and service equipment.",
+    // The four service categories — each links to its existing service page.
+    // `label` is split into the two lines shown beside the icon.
+    categories: [
+      { key: "roller", label: ["Roller", "Coating"], href: "/fuser-roller-recoating" },
+      { key: "parts", label: ["Parts &", "Consumables"], href: "/printer-copier-parts" },
+      { key: "vacuum", label: ["Service", "Vacuums"], href: "/vacu-tec" },
+      { key: "cleaning", label: ["Cleaning &", "Lubrication"], href: "/mr-mckenic" },
+    ],
     primaryCta: {
       label: "Enquire About Recoating",
       waMessage: "Hi IMATEC, I'd like to enquire about fuser / hot roller coating.",
     },
-    secondaryCta: { label: "See how recoating works", href: "/fuser-roller-recoating" },
-    reassurance: "Send us your roller · No-obligation quote · We reply on WhatsApp",
+    // Jumps to the homepage product/service coverage section.
+    secondaryCta: { label: "Explore Our Products", href: "/#coverage-heading" },
     // Brand slogan for the hero — the circular-economy value of recoating.
     slogan: ["Reuse", "Recoat", "Recycle"],
+    art: {
+      // Pre-encoded files: `${base}-${width}.avif` (+ .webp fallback), generated from
+      // the client original by scripts/build-hero-art.py. Keep `widths` in sync with it.
+      base: "/images/hero/imatec-print-solutions",
+      widths: [640, 828, 1080, 1280, 1536],
+      alt: "IMATEC's range: a recoated fuser / hot roller, a Vacu-Tec service vacuum, a multifunction printer-copier and Mr McKenic cleaning and lubrication sprays",
+    },
   },
 
   worlds: {
