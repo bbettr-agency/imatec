@@ -11,6 +11,7 @@ import { FaqAccordion } from "@/components/sections/faq-accordion";
 import { EnquiryForm } from "@/components/funnel/enquiry-form";
 import { WhatsAppCta, CallCta } from "@/components/funnel/channel-ctas";
 import { pages, RECOATING_WA } from "@/config/pages";
+import { brands } from "@/config/brands";
 
 const p = pages.recoating;
 
@@ -102,6 +103,26 @@ export default function RecoatingPage() {
             <div className="hidden lg:block absolute inset-y-0 left-0 w-[45%] bg-gradient-to-r from-paper to-transparent" aria-hidden="true" />
             <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-paper to-transparent" aria-hidden="true" />
           </Reveal>
+        </div>
+      </section>
+
+      {/* Coating by brand — internal links to the brand pages */}
+      <section className="section bg-paper" aria-labelledby="by-brand-heading">
+        <div className="container">
+          <Reveal>
+            <h2 id="by-brand-heading" className="text-[1.7rem] sm:text-4xl font-semibold tracking-tight text-ink text-balance">Fuser / hot roller coating by brand</h2>
+            <p className="mt-4 text-ink-2 leading-relaxed measure">We recoat fuser, hot and pressure rollers across the major office-automation brands. See the detail for a specific brand, or send us your model.</p>
+          </Reveal>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {brands.map((b) => (
+              <Reveal as="div" key={b.slug} preset="fadeUpItem">
+                <Link href={`/fuser-roller-recoating/${b.slug}`} className="group flex items-center justify-between gap-4 rounded-panel border border-hair bg-ground px-5 py-4 transition-colors hover:border-brand/40">
+                  <span className="text-base font-bold text-ink">{b.name} roller coating</span>
+                  <ArrowRight className="w-4 h-4 text-brand-ink transition-transform duration-200 ease-bench group-hover:translate-x-1 shrink-0" aria-hidden="true" />
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
