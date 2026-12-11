@@ -2,6 +2,7 @@ import { site, pageUpdated } from "@/config/site";
 import { services } from "@/config/services";
 import { pages } from "@/config/pages";
 import { home } from "@/config/home";
+import { guides } from "@/config/guides";
 
 /**
  * /llms.txt — a plain-markdown map of the site for AI assistants (llmstxt.org).
@@ -18,6 +19,7 @@ function body() {
   const faq = [...home.faq.items, ...pages.recoating.faq.items]
     .map((f) => `- **${f.q}** ${f.a}`)
     .join("\n");
+  const gds = guides.map((g) => `- [${g.title}](${u(`/guides/${g.slug}`)}): ${g.excerpt}`).join("\n");
 
   return `# ${site.legalName}
 
@@ -34,6 +36,10 @@ Key facts:
 ## Services and products
 
 ${svc}
+
+## Guides
+
+${gds}
 
 ## Company
 

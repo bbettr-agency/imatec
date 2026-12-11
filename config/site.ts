@@ -112,6 +112,8 @@ export const pageUpdated: Record<string, string> = {
   "/contact": "2026-11-17",
   "/privacy": "2026-11-17",
   "/terms": "2026-11-17",
+  "/guides": "2026-12-11",
+  "/guides/recoat-vs-replace-fuser-roller": "2026-12-11",
 };
 
 /**

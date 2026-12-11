@@ -49,6 +49,7 @@ export function Footer() {
             <ul className="mt-4 space-y-1.5">
               <li><Link href="/" className={`text-sm ${link}`}>Home</Link></li>
               <li><Link href="/about" className={`text-sm ${link}`}>About</Link></li>
+              <li><Link href="/guides" className={`text-sm ${link}`}>Guides</Link></li>
               <li><Link href="/contact" className={`text-sm ${link}`}>Contact</Link></li>
               <li><a href={site.social.facebook} target="_blank" rel="noopener noreferrer" className={`text-sm ${link}`}>Facebook</a></li>
               <li><a href={site.social.instagram} target="_blank" rel="noopener noreferrer" className={`text-sm ${link}`}>Instagram</a></li>
